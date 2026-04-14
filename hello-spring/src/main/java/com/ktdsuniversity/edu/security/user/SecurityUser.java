@@ -6,15 +6,38 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import com.ktdsuniversity.edu.members.vo.MembersVO;
+
 /**
  * Spring Security가 사용자를 식별할 때 사용
  */
 
 public class SecurityUser implements UserDetails{
 
+	private static final long serialVersionUID = 7907191462472441568L;
+
+	/**
+	 * UserDetails 인터페이스로 사용자의 세부 내용을 알 수 없기 때문에
+	 * 사용자의 정보를 가지고 있는 MembersVO를 멤버변수로 추가해준다.
+	 */
+	private MembersVO membersVO;
+	
+	// DB에서 조회한 사용자 데이터를 여기에 넣겠다.
+	public SecurityUser(MembersVO membersVO) { 
+		this.membersVO = membersVO;
+	}
+	
+	public MembersVO getMembersVO() {
+		return this.membersVO;
+	}
+
 	/**
 	 * 사용자의 권한 목록을 관리
 	 * 추후 권한별 서비스 제공시 사용
+	 * Roles 테이블에서 조회.
+	 * 
+	 * GrantedAuthority <== 사용자에게 허용된 권한
+	 * Collection <== list / set 
 	 */
 	
 	@Override
@@ -22,17 +45,27 @@ public class SecurityUser implements UserDetails{
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	/**
+	 * 로그인 한 회원의 비밀번호
+	 */
 
 	@Override
 	public @Nullable String getPassword() {
-		// TODO Auto-generated method stub
-		return null;
+		return this.membersVO.getPassword();
 	}
 
+	/**
+	 * 사용자의 아이디(식별가능한)
+	 * ==> 이메일
+	 */
+	
 	@Override
 	public String getUsername() {
-		// TODO Auto-generated method stub
-		return null;
+		return this.membersVO.getEmail();
 	}
 	
+	public boolean isAccountNonBlocked() {
+		return this.membersVO.getBlockYn().equals('N');
+	}
 }
