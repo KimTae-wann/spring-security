@@ -12,10 +12,11 @@ public class FilesServiceImpl implements FilesService {
 
 	@Autowired
 	private FilesDao filesDao;
-	
+
 	@Override
 	public DownloadVO findAttachFile(SearchFileVO searchFileVO) {
-		DownloadVO downloadVO = this.filesDao.selectFilesByFileGroupIdAndFileNum(searchFileVO);
-		return downloadVO;
-	};
+		DownloadVO result = this.filesDao.selectFilesByFileGroupIdAndFileNum(searchFileVO);
+		return result;
+	}
+	
 }

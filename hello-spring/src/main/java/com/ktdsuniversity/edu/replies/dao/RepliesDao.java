@@ -7,7 +7,6 @@ import org.apache.ibatis.annotations.Mapper;
 import com.ktdsuniversity.edu.replies.vo.RepliesVO;
 import com.ktdsuniversity.edu.replies.vo.request.CreateVO;
 import com.ktdsuniversity.edu.replies.vo.request.UpdateVO;
-import com.ktdsuniversity.edu.replies.vo.response.RecommendResultVO;
 
 @Mapper
 public interface RepliesDao {
@@ -20,11 +19,9 @@ public interface RepliesDao {
 
 	List<RepliesVO> selectRepliesByArticleId(String articleId);
 
-	int updateRepliesCntByReplyId(String replyId);
+	int updateRecommendByReplyId(String replyId);
 
-	RecommendResultVO selectRecommendResultByReplyId(String replyId);
-
-	int deleteRepliesByReplyId(String replyId);
+	int deleteReplyByReplyId(String replyId);
 
 	int updateReplyByReplyId(UpdateVO updateVO);
 

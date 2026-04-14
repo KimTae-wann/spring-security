@@ -4,23 +4,25 @@ import java.util.List;
 
 import org.apache.ibatis.annotations.Mapper;
 
-import com.ktdsuniversity.edu.members.vo.request.LoginVO;
-import com.ktdsuniversity.edu.members.vo.request.WriteVO;
 import com.ktdsuniversity.edu.members.vo.MembersVO;
+import com.ktdsuniversity.edu.members.vo.request.LoginVO;
+import com.ktdsuniversity.edu.members.vo.request.RegistVO;
+import com.ktdsuniversity.edu.members.vo.request.UpdateVO;
 
 @Mapper
 public interface MembersDao {
-	int insertNewMembers(WriteVO wrtieVO);
 
-	MembersVO selectMemberByUserEmail(String userEmail);
+	int insertNewMember(RegistVO registVO);
 
-	int updateMemberByUserEmail(MembersVO membersVO);
+	MembersVO selectMemberByEmail(String email);
 
-	int deleteMemberByUserEmail(String email);
+	int updateMemberByEmail(UpdateVO updateVO);
 
-	int selectMemberCount();
+	int deleteMemberByEmail(String email);
 
-	List<MembersVO> selectMemberList();
+	int selectMembersCount();
+
+	List<MembersVO> selectMembersList();
 
 	int updateIncreaseLoginFailCount(String email);
 

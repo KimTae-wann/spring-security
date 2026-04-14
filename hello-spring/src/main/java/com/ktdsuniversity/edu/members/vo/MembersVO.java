@@ -1,20 +1,22 @@
 package com.ktdsuniversity.edu.members.vo;
 
 public class MembersVO {
+
 	private String email;
 	private String name;
 	private String password;
+
 	private String salt;
 	private String registDate;
 	private String modifyDate;
 	private String latestPasswordChangeDate;
 	private String loginDate;
 	private String latestLoginIp;
-	private String loginFailCount;
+	private int loginFailCount;
 	private String latestLoginFailDate;
 	private String blockYn;
 	private String fileGroupId;
-
+	
 	public String getEmail() {
 		return this.email;
 	}
@@ -87,11 +89,11 @@ public class MembersVO {
 		this.latestLoginIp = latestLoginIp;
 	}
 
-	public String getLoginFailCount() {
+	public int getLoginFailCount() {
 		return this.loginFailCount;
 	}
 
-	public void setLoginFailCount(String loginFailCount) {
+	public void setLoginFailCount(int loginFailCount) {
 		this.loginFailCount = loginFailCount;
 	}
 
@@ -118,4 +120,5 @@ public class MembersVO {
 	public void setFileGroupId(String fileGroupId) {
 		this.fileGroupId = fileGroupId;
 	}
+
 }

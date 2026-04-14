@@ -1,22 +1,22 @@
 package com.ktdsuniversity.edu.members.service;
 
-import com.ktdsuniversity.edu.members.vo.request.LoginVO;
-import com.ktdsuniversity.edu.members.vo.request.WriteVO;
-
 import com.ktdsuniversity.edu.members.vo.MembersVO;
-import com.ktdsuniversity.edu.members.vo.SearchResultVO;
+import com.ktdsuniversity.edu.members.vo.request.LoginVO;
+import com.ktdsuniversity.edu.members.vo.request.RegistVO;
+import com.ktdsuniversity.edu.members.vo.request.UpdateVO;
+import com.ktdsuniversity.edu.members.vo.response.SearchResultVO;
 
 public interface MembersService {
 
-	boolean createNewMembers(WriteVO writeVO);
+	boolean createNewMember(RegistVO registVO);
 
-	MembersVO findMembersByUserEmail(String userEmail);
+	MembersVO findMemberByEmail(String email);
 
-	boolean updateMemberByUserEmail(MembersVO membersVO);
+	boolean updateMemberByEmail(UpdateVO updateVO);
 
-	boolean deleteMemberByUserEmail(String userEmail);
+	boolean deleteMemberByEmail(String email);
 
-	SearchResultVO findAllMembers();
+	SearchResultVO findMembersList();
 
 	MembersVO findMemberByEmailAndPassword(LoginVO loginVO);
 

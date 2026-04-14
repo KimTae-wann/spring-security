@@ -15,14 +15,17 @@ public interface FilesDao {
 	int insertAttachFile(UploadVO uploadVO);
 
 	DownloadVO selectFilesByFileGroupIdAndFileNum(SearchFileVO searchFileVO);
-	
-	List<String> selectFilesByFileGroupFileNums(SearchFileGroupVO searchFileGroupVO);
-	
+
+	List<String> selectFilePathByFileGroupIdAndFileNums(SearchFileGroupVO searchFileGroupVO);
+
 	int deleteFilesByFileGroupIdAndFileNums(SearchFileGroupVO searchFileGroupVO);
 
 	List<String> selectFilePathByFileGroupId(String id);
 
+	int deleteFileByFileGroupId(String id);
+
 	String selectNewFileGroupId();
 
-	void insertFileGroupId(String fileGroupId);
+	int insertFileGroupId(String fileGroupId);
+
 }

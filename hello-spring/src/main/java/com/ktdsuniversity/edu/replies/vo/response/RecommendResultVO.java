@@ -1,20 +1,24 @@
 package com.ktdsuniversity.edu.replies.vo.response;
 
 public class RecommendResultVO {
-	
-	private String id;
-	private int recommendCnt;
-	
-	public String getId() {
-		return this.id;
+
+	private String replyId;
+	private int recommendCount;
+
+	public String getReplyId() {
+		return this.replyId;
 	}
-	public void setId(String id) {
-		this.id = id;
+
+	public void setReplyId(String replyId) {
+		this.replyId = replyId;
 	}
-	public int getRecommendCnt() {
-		return this.recommendCnt;
+
+	public int getRecommendCount() {
+		return this.recommendCount;
 	}
-	public void setRecommendCnt(int recommendCnt) {
-		this.recommendCnt = recommendCnt;
+
+	public void setRecommendCount(int recommendCount) {
+		this.recommendCount = recommendCount;
 	}
+
 }

@@ -7,5 +7,4 @@ public interface FilesService {
 
 	DownloadVO findAttachFile(SearchFileVO searchFileVO);
 
-
 }

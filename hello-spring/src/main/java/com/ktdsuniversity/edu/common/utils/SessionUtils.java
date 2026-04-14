@@ -6,7 +6,6 @@ import jakarta.servlet.http.HttpSession;
 
 public abstract class SessionUtils {
 
-	// 세션을 조작하기 위해 쓴다.
 	private SessionUtils() {}
 	
 	public static HttpSession createNewSession() {
@@ -45,7 +44,6 @@ public abstract class SessionUtils {
 		return SessionUtils.getSession().getAttribute(key);
 	}
 	
-	// 나의 리소스(내가 쓴 글, 내가 쓴 이메일인지) 판단
 	public static boolean isMineResource(String email) {
 		if (SessionUtils.isLoggedIn()) {
 			String loggedEmail = SessionUtils.getLoginSession().getEmail();

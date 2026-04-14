@@ -20,11 +20,11 @@ import com.ktdsuniversity.edu.exceptions.HelloSpringApiException;
 import com.ktdsuniversity.edu.members.vo.MembersVO;
 import com.ktdsuniversity.edu.replies.service.RepliesService;
 import com.ktdsuniversity.edu.replies.vo.RepliesVO;
-import com.ktdsuniversity.edu.replies.vo.SearchResultVO;
 import com.ktdsuniversity.edu.replies.vo.request.CreateVO;
 import com.ktdsuniversity.edu.replies.vo.request.UpdateVO;
 import com.ktdsuniversity.edu.replies.vo.response.DeleteResultVO;
 import com.ktdsuniversity.edu.replies.vo.response.RecommendResultVO;
+import com.ktdsuniversity.edu.replies.vo.response.SearchResultVO;
 import com.ktdsuniversity.edu.replies.vo.response.UpdateResultVO;
 
 import jakarta.validation.Valid;
@@ -37,96 +37,104 @@ public class RepliesController {
 	@Autowired
 	private RepliesService repliesService;
 	
-	// TODO 댓글 수정 구현
 	@ResponseBody
-	@PostMapping("/api/replies/{replyId}")
-	public UpdateResultVO doUpdateReplyByReplyId(@PathVariable String replyId
-												,@Valid UpdateVO updateVO // form data 로 전송하는 것은 @ModelAttribute 쓰지 않는다. JSON으로 전송만 써준다.
-												,BindingResult bindingResult) { 
-		if (bindingResult.hasErrors()) {
-			List<FieldError> errors = bindingResult.getFieldErrors();
-			throw new HelloSpringApiException("파라미터가 충분하지 않습니다.", HttpStatus.BAD_REQUEST.value(), errors);
-		}
-		
-		updateVO.setId(replyId);
-		
-		UpdateResultVO updateResult = this.repliesService.updateReply(updateVO);
-		
-		return updateResult;
-	}
-	
-	@ResponseBody
-	@GetMapping("/api/replies/delete/{replyId}")
-	public DeleteResultVO doDeleteReplyByReplyId(@PathVariable String replyId
-												, @SessionAttribute("__LOGIN_DATA__") MembersVO loginMember) {
-		DeleteResultVO deleteResultVO = this.repliesService.deleteRepliesByReplyId(replyId);
-		return deleteResultVO;
-	}
-	
-	@ResponseBody
-	@GetMapping("/api/replies/recommend/{replyId}")
-	public RecommendResultVO doUpdateRecommendCount(@PathVariable String replyId) {
-		RecommendResultVO recommendResultVO = this.repliesService.increaseRepliesRecommendCountByReplyId(replyId);
-		return recommendResultVO;
-	}
-	
-	
-	@ResponseBody
-	@GetMapping("/api/replies/{articleId}") // 게시글에 달린 댓글의 목록
+	@GetMapping("/api/replies/{articleId}")
 	public SearchResultVO getRepliesList(@PathVariable String articleId) {
-		SearchResultVO searchResult = this.repliesService.findRepliesCountByArticleId(articleId);
+		SearchResultVO searchResult = this.repliesService.findRepliesByArticleId(articleId);
 		return searchResult;
 	}
 	
 	@ResponseBody
 	@PostMapping("/api/replies-with-file")
 	public RepliesVO doCreateNewReplyWithFileAction(
-						@Valid CreateVO createVO
-						, BindingResult bindingResult
-						, @SessionAttribute("__LOGIN_DATA__") MembersVO loginMember) {
+			@Valid CreateVO createVO,
+			BindingResult bindingResult,
+			@SessionAttribute("__LOGIN_DATA__") MembersVO loginMember) {
+		
 		if (bindingResult.hasErrors()) {
-			List<FieldError> errors =  bindingResult.getFieldErrors(); // 멤버 변수의 에러
+			List<FieldError> errors = bindingResult.getFieldErrors();
 			throw new HelloSpringApiException("파라미터가 충분하지 않습니다.", HttpStatus.BAD_REQUEST.value(), errors);
-			//bindingResult.getAllErrors();
 		}
 		
 		createVO.setEmail(loginMember.getEmail());
 		
-		logger.debug("Reply: {}", createVO.getReply());
-		logger.debug("Email: {}", createVO.getEmail());
-		logger.debug("ArticleId: {}", createVO.getArticleId());
-		logger.debug("ParentReplyId; {}", createVO.getParentReplyId());
+		logger.debug("reply: {}", createVO.getReply());
+		logger.debug("email: {}", createVO.getEmail());
+		logger.debug("articleId: {}", createVO.getArticleId());
+		logger.debug("parentReplyId: {}", createVO.getParentReplyId());
 		
-		RepliesVO reply = this.repliesService.createNewReply(createVO);
+		RepliesVO createResult = this.repliesService.createNewReply(createVO);
 		
-		return reply;
+		return createResult;
+		
 	}
 	
 	
-	// AJAX(API)요청 / 반환
+	// AJAX(API) 요청 / 반환.
 	// 요청 데이터 + 반환 데이터 ==> JSON
 	@ResponseBody
 	@PostMapping("/api/replies")
-	public RepliesVO doCreateNewReplyAction(@RequestBody @Valid CreateVO createVO // form으로 보내지 않을 것이기 때문에 @ModelAttribute는 필요없다
-											,BindingResult bindingResult
-											, @SessionAttribute("__LOGIN_DATA__") MembersVO loginMember) {
+	public RepliesVO doCreateNewReplyAction(
+			@RequestBody @Valid CreateVO createVO,
+			BindingResult bindingResult,
+			@SessionAttribute("__LOGIN_DATA__") MembersVO loginMember) {
 		
 		if (bindingResult.hasErrors()) {
-			List<FieldError> errors =  bindingResult.getFieldErrors(); // 멤버 변수의 에러
+			List<FieldError> errors = bindingResult.getFieldErrors();
 			throw new HelloSpringApiException("파라미터가 충분하지 않습니다.", HttpStatus.BAD_REQUEST.value(), errors);
-			//bindingResult.getAllErrors();
 		}
 		
 		createVO.setEmail(loginMember.getEmail());
 		
-		logger.debug("Reply: {}", createVO.getReply());
-		logger.debug("Email: {}", createVO.getEmail());
-		logger.debug("ArticleId: {}", createVO.getArticleId());
-		logger.debug("ParentReplyId; {}", createVO.getParentReplyId());
+		logger.debug("reply: {}", createVO.getReply());
+		logger.debug("email: {}", createVO.getEmail());
+		logger.debug("articleId: {}", createVO.getArticleId());
+		logger.debug("parentReplyId: {}", createVO.getParentReplyId());
 		
-		RepliesVO reply = this.repliesService.createNewReply(createVO);
+		RepliesVO createResult = this.repliesService.createNewReply(createVO);
 		
-		return reply;
+		return createResult;
+	}
+	
+	@ResponseBody
+	@GetMapping("/api/replies/recommend/{replyId}")
+	public RecommendResultVO doRecommendReplyByReplyId(
+			@PathVariable String replyId) {
+		
+		RecommendResultVO recommendResult = this.repliesService.updateRecommendByReplyId(replyId);
+		
+		return recommendResult;
+	}
+	
+	@ResponseBody
+	@GetMapping("/api/replies/delete/{replyId}")
+	public DeleteResultVO doDeleteReplyByReplyId(
+			@PathVariable String replyId) {
+		
+		DeleteResultVO deleteResult = this.repliesService.deleteReplyByReplyId(replyId);
+		
+		return deleteResult;
+	}
+	
+	@ResponseBody
+	@PostMapping("/api/replies/{replyId}")
+	public UpdateResultVO doUpdateReplyByReplyId(
+			@PathVariable String replyId,
+			@Valid UpdateVO updateVO,
+			BindingResult bindingResult) {
+		
+		if (bindingResult.hasErrors()) {
+			List<FieldError> errors = bindingResult.getFieldErrors();
+			throw new HelloSpringApiException(
+					"파라미터가 충분하지 않습니다.", 
+					HttpStatus.BAD_REQUEST.value(), 
+					errors);
+		}
+		
+		updateVO.setReplyId(replyId);
+		
+		UpdateResultVO updateResult = this.repliesService.updateReply(updateVO);
+		return updateResult;
 	}
 	
 }

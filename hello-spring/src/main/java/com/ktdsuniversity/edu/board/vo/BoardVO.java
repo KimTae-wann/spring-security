@@ -17,98 +17,99 @@ public class BoardVO {
 	private String fileName;
 	private String originFileName;
 	private String fileGroupId;
-	
-	private List<FilesVO> files;
-	
+
 	private MembersVO membersVO;
-	
+
+	private List<FilesVO> files;
+
 	public String getId() {
-		return id;
+		return this.id;
 	}
+
 	public void setId(String id) {
 		this.id = id;
 	}
-	
+
 	public String getSubject() {
-		return subject;
+		return this.subject;
 	}
-	
+
 	public void setSubject(String subject) {
 		this.subject = subject;
 	}
-	
+
 	public String getContent() {
-		return content;
+		return this.content;
 	}
-	
+
 	public void setContent(String content) {
 		this.content = content;
 	}
-	
+
 	public String getEmail() {
-		return email;
+		return this.email;
 	}
-	
+
 	public void setEmail(String email) {
 		this.email = email;
 	}
-	
+
 	public int getViewCnt() {
-		return viewCnt;
+		return this.viewCnt;
 	}
-	
+
 	public void setViewCnt(int viewCnt) {
 		this.viewCnt = viewCnt;
 	}
-	
+
 	public String getCrtDt() {
-		return crtDt;
+		return this.crtDt;
 	}
-	
+
 	public void setCrtDt(String crtDt) {
 		this.crtDt = crtDt;
 	}
-	
+
 	public String getMdfyDt() {
-		return mdfyDt;
+		return this.mdfyDt;
 	}
-	
+
 	public void setMdfyDt(String mdfyDt) {
 		this.mdfyDt = mdfyDt;
 	}
-	
+
 	public String getFileName() {
-		return fileName;
+		return this.fileName;
 	}
-	
+
 	public void setFileName(String fileName) {
 		this.fileName = fileName;
 	}
-	
+
 	public String getOriginFileName() {
-		return originFileName;
+		return this.originFileName;
 	}
-	
+
 	public void setOriginFileName(String originFileName) {
 		this.originFileName = originFileName;
 	}
-	
-	public String getFileGroupId() {
-		return this.fileGroupId;
-	}
-	
-	public void setFileGroupId(String fileGroupId) {
-		this.fileGroupId = fileGroupId;
-	}
-	
+
 	public List<FilesVO> getFiles() {
 		return this.files;
 	}
-	
+
 	public void setFiles(List<FilesVO> files) {
 		this.files = files;
 	}
-	
+
+	public String getFileGroupId() {
+		return this.fileGroupId;
+	}
+
+	public void setFileGroupId(String fileGroupId) {
+		this.fileGroupId = fileGroupId;
+	}
+
 	public MembersVO getMembersVO() {
 		return this.membersVO;
 	}
@@ -116,4 +117,5 @@ public class BoardVO {
 	public void setMembersVO(MembersVO membersVO) {
 		this.membersVO = membersVO;
 	}
+
 }

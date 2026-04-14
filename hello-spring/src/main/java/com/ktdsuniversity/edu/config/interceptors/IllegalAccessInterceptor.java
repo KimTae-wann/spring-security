@@ -9,18 +9,26 @@ import jakarta.servlet.http.HttpSession;
 /**
  * Endpoint에 접근하기 전, 세션이 존재할 경우
  * 컨트롤러 실행되지 않고 게시글 목록 조회 페이지로 이동 시킨다.
+ * preHandle, postHandle, afterCompletion 중 하나만 override해 구현.
+ * 
+ * 페이지 이동 코드
+ * response.sendRedirect("URL");
  */
-public class IllegalAccessInterceptor implements HandlerInterceptor{
-	
+public class IllegalAccessInterceptor
+	implements HandlerInterceptor {
+
 	@Override
-	public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
+	public boolean preHandle(HttpServletRequest request, 
+			HttpServletResponse response, Object handler)
 			throws Exception {
-		HttpSession session = request.getSession();
 		
-		if (session.getAttribute("__LOGIN_DATA__") == null) {
-			response.sendRedirect("/"); // sendRedirect는 URL을 파라미터 값으로 전달한다.
+		HttpSession session = request.getSession();
+		if (session.getAttribute("__LOGIN_DATA__") != null) {
+			response.sendRedirect("/");
 			return false;
 		}
+		
 		return true;
 	}
+	
 }

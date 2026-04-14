@@ -2,13 +2,14 @@ package com.ktdsuniversity.edu.replies.vo.response;
 
 public class DeleteResultVO {
 
-	public String id;
+	private String replyId;
 
-	public String getId() {
-		return this.id;
+	public String getReplyId() {
+		return this.replyId;
 	}
 
-	public void setId(String id) {
-		this.id = id;
+	public void setReplyId(String replyId) {
+		this.replyId = replyId;
 	}
+
 }

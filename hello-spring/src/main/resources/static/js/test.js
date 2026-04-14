@@ -1,7 +1,3 @@
-/**
- *
- */
-
 $().ready(function () {
-  alert('VSCODE로 ㄴㄴㄴㄴㄴ');
+  alert("VSCoㄹㅁㄴㄹㅇㄴㄹde로 ㅁㄹㅁㄴㅇㄹㄴㅇ편집함11111111!");
 });
